@@ -1,10 +1,629 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My First Page</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdul Aziz — AI / ML Portfolio</title>
+<meta name="description" content="Abdul Aziz — Artificial Intelligence undergraduate. Machine Learning, NLP, and applied research in healthcare and sustainability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#10151F;
+    --bg-raised:#161D2A;
+    --line:#262F40;
+    --line-soft:#1A2230;
+    --text:#E8E6E1;
+    --text-dim:#8B939E;
+    --teal:#5EC8B8;
+    --teal-dim:#3C8B80;
+    --amber:#E8A33D;
+    --navy:#1B3358;
+    --radius:2px;
+    --max-w:880px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;
+    top:0;
+    background:rgba(15,20,25,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line-soft);
+    z-index:50;
+  }
+  nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 28px;
+    max-width:var(--max-w);
+    margin:0 auto;
+  }
+  .nav-id{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.02em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .nav-id .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 8px var(--teal);
+  }
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--text-dim);
+  }
+  .nav-links a{transition:color .15s ease;}
+  .nav-links a:hover{color:var(--teal);}
+  .nav-toggle{display:none;}
+
+  @media (max-width:640px){
+    .nav-links{display:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:96px 0 80px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .terminal-line{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--teal);
+    margin-bottom:28px;
+    opacity:0;
+    animation:fadeUp .6s ease forwards;
+    animation-delay:.1s;
+  }
+  .terminal-line::before{content:'> ';color:var(--teal-dim);}
+  .cursor{
+    display:inline-block;
+    width:7px;height:14px;
+    background:var(--teal);
+    margin-left:4px;
+    animation:blink 1s step-end infinite;
+    vertical-align:middle;
+  }
+
+  .hero-grid{
+    display:flex;
+    gap:48px;
+    align-items:flex-start;
+  }
+  .hero-photo{
+    flex-shrink:0;
+    width:160px;
+    height:160px;
+    border-radius:var(--radius);
+    border:1px solid var(--teal-dim);
+    overflow:hidden;
+    background:var(--navy);
+    box-shadow:0 0 0 6px var(--navy), 0 8px 24px rgba(0,0,0,0.35);
+    opacity:0;
+    animation:fadeUp .6s ease forwards;
+    animation-delay:.5s;
+  }
+  .hero-photo img{
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .hero-text{flex:1;min-width:0;}
+
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(36px,5.5vw,56px);
+    font-weight:700;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    opacity:0;
+    animation:fadeUp .6s ease forwards;
+    animation-delay:.2s;
+  }
+  .role{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:18px;
+    color:var(--teal);
+    font-weight:500;
+    margin-top:10px;
+    opacity:0;
+    animation:fadeUp .6s ease forwards;
+    animation-delay:.3s;
+  }
+  .profile-text{
+    margin-top:20px;
+    color:var(--text-dim);
+    font-size:15.5px;
+    max-width:560px;
+    opacity:0;
+    animation:fadeUp .6s ease forwards;
+    animation-delay:.4s;
+  }
+  .hero-links{
+    display:flex;
+    gap:18px;
+    margin-top:26px;
+    flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    opacity:0;
+    animation:fadeUp .6s ease forwards;
+    animation-delay:.5s;
+  }
+  .hero-links a{
+    color:var(--text-dim);
+    border-bottom:1px solid var(--line);
+    padding-bottom:2px;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .hero-links a:hover{color:var(--teal);border-color:var(--teal);}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  @media (max-width:640px){
+    .hero-grid{flex-direction:column-reverse;gap:24px;}
+    .hero-photo{width:104px;height:104px;box-shadow:0 0 0 4px var(--navy), 0 6px 18px rgba(0,0,0,0.35);}
+  }
+
+  /* ---------- Section scaffolding ---------- */
+  section{
+    padding:64px 0;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:36px;
+  }
+  .section-head .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--text-dim);
+    border:1px solid var(--line);
+    padding:3px 8px;
+    border-radius:var(--radius);
+  }
+  .section-head h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:24px;
+    font-weight:600;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px 40px;
+  }
+  .skill-row{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .skill-row .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--teal);
+  }
+  .skill-row .items{
+    font-size:14.5px;
+    color:var(--text);
+  }
+  @media (max-width:640px){
+    .skills-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Research records (signature element) ---------- */
+  .record{
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:18px;
+    overflow:hidden;
+  }
+  .record-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--text-dim);
+  }
+  .record-meta span{
+    padding:9px 14px;
+    border-right:1px solid var(--line);
+  }
+  .record-meta span:last-child{border-right:none;}
+  .record-meta b{color:var(--amber);font-weight:500;}
+  .record-body{padding:20px 22px 22px;}
+  .record-body h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:17px;
+    font-weight:600;
+    margin-bottom:12px;
+  }
+  .record-body ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .record-body li{
+    font-size:14px;
+    color:var(--text-dim);
+    padding-left:16px;
+    position:relative;
+  }
+  .record-body li::before{
+    content:'—';
+    position:absolute;
+    left:0;
+    color:var(--teal-dim);
+  }
+
+  @media (max-width:640px){
+    .record-meta span{font-size:10px;padding:7px 10px;}
+  }
+
+  /* ---------- Project cards ---------- */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  .project-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 20px 22px;
+    background:var(--bg-raised);
+    transition:border-color .2s ease;
+  }
+  .project-card:hover{border-color:var(--teal-dim);}
+  .project-card h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .project-card p{
+    font-size:13.5px;
+    color:var(--text-dim);
+    margin-bottom:6px;
+  }
+  @media (max-width:640px){
+    .projects-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Achievement / cert strip ---------- */
+  .strip{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  .strip-card{
+    border:1px solid var(--line);
+    border-left:2px solid var(--amber);
+    padding:18px 20px;
+    background:var(--bg-raised);
+    border-radius:var(--radius);
+  }
+  .strip-card .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--amber);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    margin-bottom:8px;
+  }
+  .strip-card h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:15.5px;
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .strip-card p{font-size:13.5px;color:var(--text-dim);}
+  @media (max-width:640px){.strip{grid-template-columns:1fr;}}
+
+  /* ---------- Education ---------- */
+  .edu-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:20px 0;
+  }
+  .edu-row h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:17px;
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .edu-row .school{color:var(--text-dim);font-size:14px;}
+  .edu-stat{
+    font-family:'IBM Plex Mono', monospace;
+    text-align:right;
+  }
+  .edu-stat .num{font-size:22px;color:var(--teal);}
+  .edu-stat .small{display:block;font-size:11px;color:var(--text-dim);margin-top:2px;}
+
+  /* ---------- Footer / contact ---------- */
+  footer{padding:56px 0 80px;}
+  footer h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  footer p{color:var(--text-dim);font-size:15px;margin-bottom:28px;max-width:480px;}
+  .contact-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .contact-links a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    border:1px solid var(--line);
+    padding:10px 16px;
+    border-radius:var(--radius);
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .contact-links a:hover{border-color:var(--teal);color:var(--teal);}
+  .foot-note{
+    margin-top:40px;
+    font-size:12px;
+    color:var(--text-dim);
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- Focus states ---------- */
+  a:focus-visible{outline:2px solid var(--teal); outline-offset:2px; border-radius:1px;}
+</style>
 </head>
 <body>
-    <h1>Hello, World!</h1>
-    <p>This is my first HTML page.</p>
+
+<header>
+  <nav>
+    <div class="nav-id"><span class="dot"></span>ABDUL AZIZ</div>
+    <div class="nav-links">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-bottom:none;">
+    <div class="terminal-line">whoami<span class="cursor"></span></div>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1>Abdul Aziz</h1>
+        <div class="role">Artificial Intelligence Student</div>
+        <p class="profile-text">
+          AI undergraduate building applied ML systems across healthcare and sustainability —
+          from DICOM-based lung cancer classification to NLP chatbots for vegetation health
+          and Urdu-language medical queries. Comfortable across the full pipeline: preprocessing,
+          model evaluation, and deployment.
+        </p>
+        <div class="hero-links">
+          <a href="mailto:azizbhutto@gmail.com">azizbhutto@gmail.com</a>
+          <a href="https://linkedin.com/in/abdulaziz1921b2b7" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/786abdulaziz" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://786abdulaziz.github.io" target="_blank" rel="noopener">786abdulaziz.github.io</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="pic.png" alt="Portrait of Abdul Aziz" onerror="this.parentElement.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head"><span class="tag">01</span><h2>Education</h2></div>
+    <div class="edu-row">
+      <div>
+        <h3>BS Artificial Intelligence</h3>
+        <div class="school">Aror University of Art, Architecture, Design and Heritage — Sukkur, Pakistan</div>
+      </div>
+      <div class="edu-stat">
+        <span class="num">3.06</span><span class="small">CGPA / 4.0 · Semester 6</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head"><span class="tag">02</span><h2>Technical Skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill-row">
+        <span class="label">Programming</span>
+        <span class="items">Python, C++, Java, JavaScript</span>
+      </div>
+      <div class="skill-row">
+        <span class="label">Machine Learning</span>
+        <span class="items">Scikit-learn, PyTorch, TensorFlow, NumPy, Matplotlib</span>
+      </div>
+      <div class="skill-row">
+        <span class="label">Natural Language Processing</span>
+        <span class="items">Text Preprocessing, TF-IDF, Classification Models</span>
+      </div>
+      <div class="skill-row">
+        <span class="label">Databases</span>
+        <span class="items">PostgreSQL, MongoDB</span>
+      </div>
+      <div class="skill-row">
+        <span class="label">Core Areas</span>
+        <span class="items">Machine Learning, Neural Networks, Computer Vision, Model Evaluation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="section-head"><span class="tag">03</span><h2>Research Experience</h2></div>
+
+    <div class="record">
+      <div class="record-meta">
+        <span>DOMAIN <b>Sustainability / NLP</b></span>
+        <span>STATUS <b>ICBEM-26 Accepted</b></span>
+        <span>TYPE Chatbot</span>
+      </div>
+      <div class="record-body">
+        <h3>AI-Based Vegetation Health Monitoring Chatbot</h3>
+        <ul>
+          <li>Developed an NLP-based chatbot to process vegetation health queries, improving response relevance and user interaction</li>
+          <li>Implemented text preprocessing and classification techniques, enhancing query understanding and structured response generation</li>
+          <li>Contributed to research accepted at ICBEM-26 International Conference, demonstrating application of AI in sustainability</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="record">
+      <div class="record-meta">
+        <span>DOMAIN <b>Healthcare / Medical Imaging</b></span>
+        <span>DATA DICOM CT Scans</span>
+        <span>MODELS 6 architectures compared</span>
+      </div>
+      <div class="record-body">
+        <h3>Deep Learning-Based Lung Cancer Detection Using DICOM CT Scan Images</h3>
+        <ul>
+          <li>Contributed to a research proposal focused on multi-class lung cancer subtype classification using DICOM CT scan images and deep learning architectures</li>
+          <li>Worked on DICOM-native preprocessing using Hounsfield Unit (HU) conversion and multi-window CT imaging strategies for clinically informed analysis</li>
+          <li>Participated in comparative evaluation planning of CNN, VGG16, ResNet50+CBAM, InceptionV3, EfficientNetB0, and ConvNeXtSmall models using PyTorch</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="record">
+      <div class="record-meta">
+        <span>DOMAIN <b>Healthcare / Diagnostics</b></span>
+        <span>DATASET 400 patients</span>
+        <span>MODEL Random Forest</span>
+      </div>
+      <div class="record-body">
+        <h3>Migraine Detection Using Machine Learning</h3>
+        <ul>
+          <li>Designed a multiclass classification model using Random Forest on a dataset of 400 patients, enabling accurate symptom-based prediction</li>
+          <li>Performed feature engineering and data preprocessing, improving model performance and classification accuracy</li>
+          <li>Evaluated models using standard metrics, ensuring reliable and interpretable results</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head"><span class="tag">04</span><h2>Projects</h2></div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>AI-Based Urdu Health Monitoring Chatbot</h3>
+        <p>Machine learning chatbot built on a curated Urdu dataset for localized healthcare query responses.</p>
+        <p>Supervised classification + preprocessing, improving accuracy and usability.</p>
+      </div>
+      <div class="project-card">
+        <h3>Fake News Detection System</h3>
+        <p>NLP-based classification system using TF-IDF and supervised learning to flag misinformation.</p>
+        <p>Improved through feature engineering and evaluation techniques.</p>
+      </div>
+      <div class="project-card">
+        <h3>AI-Based Smart Voting Platform</h3>
+        <p>Conceptual system architecture for an AI-integrated, secure digital voting platform.</p>
+        <p>Feasibility analysis covering implementation and scalability.</p>
+      </div>
+      <div class="project-card">
+        <h3>MoveMe — Transportation Assistance Platform</h3>
+        <p>AI-driven transportation assistance concept focused on accessibility and smart mobility.</p>
+        <p>1st Position, idea pitching competition.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENT / CERT / ADDITIONAL -->
+  <section id="more">
+    <div class="section-head"><span class="tag">05</span><h2>Achievements &amp; Certifications</h2></div>
+    <div class="strip">
+      <div class="strip-card">
+        <div class="eyebrow">Achievement · 1st Place</div>
+        <h3>MoveMe — AI-Based Transportation Assistance Platform</h3>
+        <p>Secured 1st position in an idea pitching competition; contributed to system concept development, problem analysis, and presentation strategy.</p>
+      </div>
+      <div class="strip-card">
+        <div class="eyebrow">Certification</div>
+        <h3>Prompt Engineering</h3>
+        <p>Applied structured prompting techniques to optimize AI model responses and improve output quality.</p>
+      </div>
+      <div class="strip-card">
+        <div class="eyebrow">Additional Experience</div>
+        <h3>ISSB Assessment Experience</h3>
+        <p>Demonstrated leadership, decision-making, and teamwork under structured evaluation conditions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer id="contact">
+    <h2>Let's talk research.</h2>
+    <p>Open to roles and collaborations in machine learning, NLP, and applied AI for healthcare and sustainability.</p>
+    <div class="contact-links">
+      <a href="mailto:azizbhutto@gmail.com">azizbhutto@gmail.com</a>
+      <a href="https://linkedin.com/in/abdulaziz1921b2b7" target="_blank" rel="noopener">linkedin.com/in/abdulaziz1921b2b7</a>
+      <a href="https://github.com/786abdulaziz" target="_blank" rel="noopener">github.com/786abdulaziz</a>
+      <a href="https://786abdulaziz.github.io" target="_blank" rel="noopener">786abdulaziz.github.io</a>
+    </div>
+    <div class="foot-note">Built from research record · last updated 2026</div>
+  </footer>
+
+</main>
+
 </body>
 </html>
